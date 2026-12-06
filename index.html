@@ -1,0 +1,820 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bicycle Production Processes | Worksheet</title>
+
+<style>
+:root {
+    --primary: #2457a7;
+    --primary-dark: #193e78;
+    --background: #f3f6fb;
+    --surface: #fff;
+    --text: #253247;
+    --muted: #64748b;
+    --border: #dce3ed;
+    --success: #16834a;
+    --success-bg: #e8f7ee;
+    --error: #c0392b;
+    --error-bg: #fff0ee;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+header {
+    background: var(--surface);
+    padding: 30px;
+    border-radius: 14px;
+    border-top: 5px solid var(--primary);
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+h1 {
+    color: var(--primary-dark);
+    margin: 0 0 8px;
+    font-size: clamp(24px, 5vw, 34px);
+}
+
+.subtitle {
+    color: var(--muted);
+    margin: 0;
+}
+
+.progress-box {
+    margin-top: 20px;
+    padding: 15px;
+    background: #edf3fc;
+    border-radius: 9px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.progress-track {
+    height: 9px;
+    background: #d4dfef;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    transition: width .3s;
+}
+
+section {
+    background: var(--surface);
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+h2 {
+    color: var(--primary-dark);
+    font-size: 21px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.instructions {
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 22px;
+}
+
+.question {
+    margin-bottom: 24px;
+}
+
+.question p {
+    margin-bottom: 9px;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font: inherit;
+    background: white;
+    color: var(--text);
+}
+
+input:focus, select:focus {
+    outline: 2px solid #9dbcf0;
+    border-color: var(--primary);
+}
+
+.answer-input {
+    max-width: 520px;
+    margin-bottom: 5px;
+}
+
+.correct {
+    border: 2px solid var(--success) !important;
+    background: var(--success-bg) !important;
+}
+
+.incorrect {
+    border: 2px solid var(--error) !important;
+    background: var(--error-bg) !important;
+}
+
+.feedback {
+    display: block;
+    font-size: 14px;
+    margin-top: 6px;
+    font-weight: bold;
+}
+
+.feedback.good {
+    color: var(--success);
+}
+
+.feedback.bad {
+    color: var(--error);
+}
+
+.match-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.match-row label {
+    font-weight: bold;
+}
+
+button {
+    border: none;
+    padding: 12px 19px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    filter: brightness(.94);
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.secondary-btn {
+    background: #e7edf6;
+    color: var(--text);
+}
+
+.danger-btn {
+    background: #fff0ee;
+    color: var(--error);
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.results {
+    display: none;
+    background: #edf3fc;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.results.show {
+    display: block;
+}
+
+.score {
+    font-size: 30px;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 20px;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 12px 9px;
+    }
+
+    header, section {
+        padding: 19px;
+    }
+
+    .match-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .button-group button {
+        width: 100%;
+    }
+
+    .progress-info {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <h1>🚲 Bicycle Production Processes</h1>
+    <p class="subtitle">Interactive Engineering Worksheet</p>
+
+    <div class="progress-box">
+        <div class="progress-info">
+            <span id="progressText">0 of 11 questions answered</span>
+            <span id="progressPercent">0%</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+</header>
+
+<!-- TASK 1 -->
+<section>
+<h2>Task 1: Technical Fill-in-the-Blank</h2>
+
+<p class="instructions">
+Complete each sentence using the correct manufacturing process,
+material, or component.
+</p>
+
+<div id="fillQuestions"></div>
+
+<div class="button-group">
+    <button class="primary-btn" onclick="checkFill()">
+        Check Task 1
+    </button>
+
+    <button class="secondary-btn" onclick="revealFill()">
+        Show Answers
+    </button>
+</div>
+
+<div id="fillResult" class="results"></div>
+</section>
+
+<!-- TASK 2 -->
+<section>
+<h2>Task 2: Process & Application Matching</h2>
+
+<p class="instructions">
+Match each production process in Column A with its corresponding
+description in Column B. Select one letter for each process.
+Each letter can only be used once.
+</p>
+
+<div id="matchingQuestions"></div>
+
+<div class="button-group">
+    <button class="primary-btn" onclick="checkMatching()">
+        Check Task 2
+    </button>
+
+    <button class="secondary-btn" onclick="revealMatching()">
+        Show Answers
+    </button>
+</div>
+
+<div id="matchingResult" class="results"></div>
+</section>
+
+<!-- RESULTS -->
+<section>
+<h2>Worksheet Results</h2>
+
+<p>
+Your score is calculated exclusively from your own answers.
+Revealing answers does not award marks.
+</p>
+
+<div class="button-group">
+    <button class="primary-btn" onclick="checkAll()">
+        Check All Answers
+    </button>
+
+    <button class="secondary-btn" onclick="revealAll()">
+        Reveal All Answers
+    </button>
+
+    <button class="danger-btn" onclick="resetWorksheet()">
+        Reset Worksheet
+    </button>
+</div>
+
+<div id="finalResult" class="results">
+    <h3>Your Results</h3>
+    <div class="score" id="finalScore">0 / 11</div>
+    <p id="finalMessage"></p>
+</div>
+</section>
+
+<footer>
+    Bicycle Production Processes | Interactive Learning Worksheet
+</footer>
+
+</div>
+
+<script>
+
+// =====================================
+// TASK 1: FILL IN THE BLANK
+// =====================================
+
+const fillData = [
+    {
+        question: "1. __________ is a process where molten metal is injected into a mold under high pressure.",
+        fields: [
+            { answers: ["die casting", "high pressure die casting"] }
+        ]
+    },
+    {
+        question: "2. __________ relies strictly on gravity to pour molten metal into a mold.",
+        fields: [
+            { answers: ["gravity casting", "gravity die casting"] }
+        ]
+    },
+    {
+        question: "3. Hydroforming typically uses metal tubes made from which TWO materials?",
+        fields: [
+            { answers: ["aluminum", "aluminium"] },
+            { answers: ["steel"] }
+        ]
+    },
+    {
+        question: "4. Entire high-performance bicycle frames can be CNC-machined from solid blocks of __________ alloy.",
+        fields: [
+            {
+                answers: [
+                    "7075",
+                    "7075 aluminum",
+                    "aluminum 7075",
+                    "7075 aluminum alloy",
+                    "aluminum 7075 alloy",
+                    "7075 aluminium",
+                    "aluminium 7075",
+                    "7075 aluminium alloy"
+                ]
+            }
+        ]
+    },
+    {
+        question: "5. __________ improves mechanical properties through plastic deformation.",
+        fields: [
+            { answers: ["forging", "metal forging", "forged manufacturing"] }
+        ]
+    }
+];
+
+function normalize(value) {
+    return value
+        .toLowerCase()
+        .trim()
+        .replace(/aluminium/g, "aluminum")
+        .replace(/[^a-z0-9]/g, "");
+}
+
+function renderFill() {
+    const container = document.getElementById("fillQuestions");
+
+    container.innerHTML = fillData.map((item, i) => `
+        <div class="question">
+            <p>${item.question}</p>
+
+            ${item.fields.map((field, j) => `
+                <input
+                    class="answer-input"
+                    id="fill${i}_${j}"
+                    type="text"
+                    placeholder="${item.fields.length > 1
+                        ? 'Material ' + (j + 1)
+                        : 'Type your answer...'}"
+                >
+
+                <span class="feedback" id="fillFeedback${i}_${j}"></span>
+            `).join("")}
+        </div>
+    `).join("");
+}
+
+function checkFill() {
+    let score = 0;
+    let total = 0;
+
+    fillData.forEach((item, i) => {
+        item.fields.forEach((field, j) => {
+            total++;
+
+            const input = document.getElementById(`fill${i}_${j}`);
+            const feedback = document.getElementById(
+                `fillFeedback${i}_${j}`
+            );
+
+            const userAnswer = normalize(input.value);
+
+            const correct = userAnswer.length > 0 &&
+                field.answers.some(answer =>
+                    normalize(answer) === userAnswer
+                );
+
+            input.classList.remove("correct", "incorrect");
+
+            if (correct) {
+                score++;
+                input.classList.add("correct");
+
+                feedback.textContent = "✓ Correct!";
+                feedback.className = "feedback good";
+            } else {
+                input.classList.add("incorrect");
+
+                feedback.textContent = userAnswer.length === 0
+                    ? "✗ No answer provided."
+                    : "✗ Incorrect. Try again.";
+
+                feedback.className = "feedback bad";
+            }
+        });
+    });
+
+    document.getElementById("fillResult").classList.add("show");
+    document.getElementById("fillResult").innerHTML =
+        `<strong>Task 1:</strong> ${score} / ${total} correct`;
+
+    updateFinalScore();
+    updateProgress();
+}
+
+function revealFill() {
+    fillData.forEach((item, i) => {
+        item.fields.forEach((field, j) => {
+            const feedback = document.getElementById(
+                `fillFeedback${i}_${j}`
+            );
+
+            feedback.textContent =
+                "Correct answer: " + field.answers[0];
+
+            feedback.className = "feedback good";
+        });
+    });
+
+    document.getElementById("fillResult").classList.add("show");
+    document.getElementById("fillResult").textContent =
+        "Answers revealed. Your score has not changed.";
+}
+
+
+// =====================================
+// TASK 2: MATCHING
+// =====================================
+
+const matchingData = [
+    { process: "1. Hydroforming", answer: "C" },
+    { process: "2. Die Casting", answer: "D" },
+    { process: "3. CNC Machining", answer: "A" },
+    { process: "4. Forging", answer: "E" },
+    { process: "5. Welding", answer: "B" }
+];
+
+const descriptions = {
+    A: "Subtractive manufacturing used to precision-cut chainrings, stems, cranks and full 7075 aluminum frames.",
+    B: "Fuses metal edges together using high heat and filler metal, frequently automated with robotic machines.",
+    C: "Expands hollow metal tubing into complex frame profiles using high-pressure fluid.",
+    D: "Mass-production technique for brake calipers and pedal bodies.",
+    E: "Reshapes metal under mechanical pressure through plastic deformation to improve strength."
+};
+
+// Render the matching interface.
+function renderMatching() {
+    const container = document.getElementById("matchingQuestions");
+
+    container.innerHTML = `
+        <div style="margin-bottom:20px">
+            <h3>Column B: Descriptions</h3>
+
+            ${Object.entries(descriptions).map(([key, text]) => `
+                <p><strong>${key}.</strong> ${text}</p>
+            `).join("")}
+        </div>
+
+        <h3>Column A: Processes</h3>
+
+        ${matchingData.map((item, i) => `
+            <div class="match-row">
+                <label>${item.process}</label>
+
+                <div>
+                    <select id="match${i}">
+                        <option value="">Choose a description...</option>
+
+                        ${Object.keys(descriptions).map(key => `
+                            <option value="${key}">${key}</option>
+                        `).join("")}
+                    </select>
+
+                    <span class="feedback" id="matchFeedback${i}"></span>
+                </div>
+            </div>
+        `).join("")}
+    `;
+}
+
+// Check matching answers.
+function checkMatching() {
+    let score = 0;
+
+    // Get all selected answers.
+    const selected = matchingData.map((_, i) =>
+        document.getElementById("match" + i).value
+    );
+
+    // Count how often each letter has been selected.
+    const frequency = {};
+
+    selected.forEach(value => {
+        if (value !== "") {
+            frequency[value] = (frequency[value] || 0) + 1;
+        }
+    });
+
+    matchingData.forEach((item, i) => {
+        const select = document.getElementById("match" + i);
+        const feedback = document.getElementById("matchFeedback" + i);
+
+        const selectedAnswer = select.value;
+
+        // A selection only counts if:
+        // 1. Something was selected.
+        // 2. It matches the correct answer.
+        // 3. No other question uses the same letter.
+        const correct =
+            selectedAnswer !== "" &&
+            selectedAnswer === item.answer &&
+            frequency[selectedAnswer] === 1;
+
+        select.classList.remove("correct", "incorrect");
+
+        if (correct) {
+            score++;
+
+            select.classList.add("correct");
+
+            feedback.textContent = "✓ Correct!";
+            feedback.className = "feedback good";
+
+        } else {
+            select.classList.add("incorrect");
+
+            if (selectedAnswer === "") {
+                feedback.textContent = "✗ No answer selected.";
+            } else if (frequency[selectedAnswer] > 1) {
+                feedback.textContent = "✗ This letter is used more than once.";
+            } else {
+                feedback.textContent = "✗ Incorrect. Try again.";
+            }
+
+            feedback.className = "feedback bad";
+        }
+    });
+
+    document.getElementById("matchingResult").classList.add("show");
+
+    document.getElementById("matchingResult").innerHTML =
+        `<strong>Task 2:</strong> ${score} / 5 correct`;
+
+    updateFinalScore();
+    updateProgress();
+}
+
+// Reveal correct answers WITHOUT changing selections.
+function revealMatching() {
+    matchingData.forEach((item, i) => {
+        const feedback = document.getElementById("matchFeedback" + i);
+
+        feedback.textContent = "Correct answer: " + item.answer;
+        feedback.className = "feedback good";
+    });
+
+    document.getElementById("matchingResult").classList.add("show");
+
+    document.getElementById("matchingResult").textContent =
+        "Answers revealed. Your score has not changed.";
+}
+
+
+// =====================================
+// SCORING
+// =====================================
+
+function getFillScore() {
+    let score = 0;
+
+    fillData.forEach((item, i) => {
+        item.fields.forEach((field, j) => {
+            const input = document.getElementById(`fill${i}_${j}`);
+
+            const userAnswer = normalize(input.value);
+
+            if (
+                userAnswer.length > 0 &&
+                field.answers.some(answer =>
+                    normalize(answer) === userAnswer
+                )
+            ) {
+                score++;
+            }
+        });
+    });
+
+    return score;
+}
+
+function getMatchingScore() {
+    const selected = matchingData.map((_, i) =>
+        document.getElementById("match" + i).value
+    );
+
+    const frequency = {};
+
+    selected.forEach(value => {
+        if (value !== "") {
+            frequency[value] = (frequency[value] || 0) + 1;
+        }
+    });
+
+    return matchingData.reduce((score, item, i) => {
+        const value = selected[i];
+
+        return score + (
+            value !== "" &&
+            value === item.answer &&
+            frequency[value] === 1 ? 1 : 0
+        );
+    }, 0);
+}
+
+function updateFinalScore() {
+    const score = getFillScore() + getMatchingScore();
+
+    const total = 11;
+    const percentage = Math.round(score / total * 100);
+
+    document.getElementById("finalScore").textContent =
+        `${score} / ${total} (${percentage}%)`;
+
+    let message;
+
+    if (percentage === 100) {
+        message = "Excellent! Perfect score!";
+    } else if (percentage >= 80) {
+        message = "Very good work!";
+    } else if (percentage >= 60) {
+        message = "Good effort! Review the incorrect answers.";
+    } else {
+        message = "Keep practicing and review the model answers.";
+    }
+
+    document.getElementById("finalMessage").textContent = message;
+
+    document.getElementById("finalResult").classList.add("show");
+}
+
+
+// =====================================
+// PROGRESS
+// =====================================
+
+function updateProgress() {
+    const inputs = [
+        ...fillData.flatMap((item, i) =>
+            item.fields.map((_, j) =>
+                document.getElementById(`fill${i}_${j}`)
+            )
+        ),
+        ...matchingData.map((_, i) =>
+            document.getElementById("match" + i)
+        )
+    ];
+
+    const completed = inputs.filter(input =>
+        input.value.trim() !== ""
+    ).length;
+
+    const total = 11;
+    const percentage = Math.round(completed / total * 100);
+
+    document.getElementById("progressText").textContent =
+        `${completed} of ${total} questions answered`;
+
+    document.getElementById("progressPercent").textContent =
+        percentage + "%";
+
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
+}
+
+
+// =====================================
+// GLOBAL CONTROLS
+// =====================================
+
+function checkAll() {
+    checkFill();
+    checkMatching();
+    updateFinalScore();
+}
+
+function revealAll() {
+    revealFill();
+    revealMatching();
+}
+
+function resetWorksheet() {
+    if (!confirm("Are you sure you want to reset the entire worksheet?")) {
+        return;
+    }
+
+    renderFill();
+    renderMatching();
+
+    document.querySelectorAll(".results").forEach(element => {
+        element.classList.remove("show");
+    });
+
+    document.getElementById("progressText").textContent =
+        "0 of 11 questions answered";
+
+    document.getElementById("progressPercent").textContent = "0%";
+
+    document.getElementById("progressFill").style.width = "0%";
+}
+
+
+// =====================================
+// INITIALIZE
+// =====================================
+
+renderFill();
+renderMatching();
+
+document.addEventListener("input", updateProgress);
+document.addEventListener("change", updateProgress);
+
+</script>
+
+</body>
+</html>
+
